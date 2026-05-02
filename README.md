@@ -45,3 +45,13 @@ This is **not** a beginner JavaScript course. If you're just starting out with N
 ## Setup
 
 ```bash
+# Clone the repo
+git clone git@github.com:programmingwithaditya/langchainjs-production-course.git
+cd langchainjs-production-course
+
+# Install dependencies (versions are pinned)
+npm install
+
+# Edit .env with your keys (Pinecone needed for Video 6, others optional)
+```
+
