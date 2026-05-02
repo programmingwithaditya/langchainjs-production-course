@@ -3,7 +3,7 @@ cat > README.md << 'EOF'
 
 Production-grade AI application development with LangChain.js v1, TypeScript, Node.js, and Ollama. No hype, no outdated tutorials.
 
-📺 **YouTube Playlist:** [Programming with Aditya](https://www.youtube.com/@programmingwithaditya)
+📺 **YouTube Playlist:** [Programming with Aditya](https://www.youtube.com/@ProgrammingByAditya)
 
 ## What This Course Covers
 
