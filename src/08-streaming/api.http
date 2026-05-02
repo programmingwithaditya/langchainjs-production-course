@@ -1,0 +1,17 @@
+GET http://100.70.70.238:3000/
+
+###
+
+
+POST http://100.70.70.238:3000/chat
+Content-Type: application/json
+
+{
+    "message": "Tell me about the JavaScript event loop in 3 sentences"
+}
+
+###
+
+curl -N -X POST http://localhost:3000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Tell me about the JavaScript event loop in 3 sentences"}'

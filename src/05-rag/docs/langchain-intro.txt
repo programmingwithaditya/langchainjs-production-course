@@ -1,0 +1,11 @@
+LangChain.js is an open-source TypeScript framework for building applications powered by large language models (LLMs). It is the JavaScript counterpart to the Python LangChain library and is maintained by the LangChain team.
+
+The framework provides a standard interface for working with chat models, embeddings, vector stores, and tools. It allows developers to compose these components into chains using the LangChain Expression Language (LCEL), which uses a pipe operator similar to Unix pipes.
+
+LangChain.js v1, released in 2025, is the current stable line. It introduced first-class TypeScript types, native support for the Zod 4 schema library through the Standard JSON Schema specification, and consolidated stateful workflows around LangGraph. Older abstractions like BufferMemory and ConversationChain were moved to the @langchain/classic package and are no longer recommended for new projects.
+
+Common use cases for LangChain.js include retrieval-augmented generation (RAG), conversational agents that use tools, document question-answering, and structured data extraction. The framework supports many model providers including OpenAI, Anthropic, Google, and locally-hosted models via Ollama.
+
+LangChain.js requires Node.js 20 or higher and is published as ECMAScript modules. The core package is `langchain`, with provider-specific integrations published as separate packages under the @langchain scope, such as @langchain/openai, @langchain/anthropic, and @langchain/ollama.
+
+Retrieval-augmented generation, or RAG, is the technique of combining a vector database with an LLM. Documents are split into chunks, converted into embeddings, and stored in a vector database. When a user asks a question, relevant chunks are retrieved by similarity search and provided to the LLM as context, allowing the model to answer questions about information it was never trained on.

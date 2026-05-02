@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<body>
+<input id="msg" placeholder="Ask something" style="width: 400px"/>
+<button onclick="send()">Send</button>
+<pre id="out" style="border: 1px solid #ccc; padding: 10px; min-height: 100px"></pre>
+<script>
+async function send() {
+  const out = document.getElementById('out');
+  out.textContent = '';
+  const res = await fetch('http://localhost:3000/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: document.getElementById('msg').value }),
+  });
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    decoder.decode(value).split('\n\n').forEach(line => {
+      if (!line.startsWith('data: ')) return;
+      try {
+        const { token } = JSON.parse(line.slice(6));
+        if (token) out.textContent += token;
+      } catch {}
+    });
+  }
+}
+</script>
+</body>
+</html>
